@@ -1,0 +1,877 @@
+/* =========================================================
+   HEADER.CSS — Шапка сайту, контакти, багаторівневе меню
+   та виїзне мобільне меню з акордеонами (v3)
+   ========================================================= */
+
+#app-header,
+#app-header *,
+#app-header *::before,
+#app-header *::after {
+  box-sizing: border-box;
+}
+
+/* Важливо для роботи position: sticky на всіх пристроях */
+html,
+body {
+  overflow-x: visible;
+  overflow-x: clip;
+}
+
+main,
+footer {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Фіксація шапки вгорі екрана під час прокручування (мобільна, планшетна, десктопна версії) */
+#app-header,
+.header-bg-color,
+#app-header.header-bg-color {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 950;
+  width: 100%;
+  max-width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 4px 14px rgba(60, 62, 121, 0.12);
+}
+
+html.sh-menu-lock,
+body.sh-menu-lock {
+  overflow: hidden;
+}
+
+/* =========================================================
+   ОСНОВНА СІТКА ШАПКИ
+   До 768px:
+   - зверху темно-синя смужка контактів на всю ширину
+   - під нею: ЗЛІВА жовтий блок з логотипом і девізом,
+              СПРАВА кнопка «Меню»
+   ========================================================= */
+
+.sh-header-wrapper.container,
+.sh-header-wrapper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "topbar topbar"
+    "logo   nav";
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.sh-header-right {
+  display: contents;
+}
+
+.sh-topbar {
+  grid-area: topbar;
+}
+
+.sh-logo-card {
+  grid-area: logo;
+}
+
+.sh-navbar {
+  grid-area: nav;
+}
+
+@media screen and (min-width: 768px) {
+  .sh-header-wrapper.container,
+  .sh-header-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    max-width: 768px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .sh-header-right {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-header-wrapper.container,
+  .sh-header-wrapper {
+    max-width: 1200px;
+  }
+}
+
+/* =========================================================
+   ЛІВИЙ ЖОВТИЙ БЛОК З ЛОГОТИПОМ ТА ДЕВІЗОМ
+   - Вузький екран (< 400px): текст «Допоможемо...» ПІД логотипом
+   - Середній екран (400px – 1199px): логотип і текст поруч
+   - Десктоп (>= 1200px): текст ПІД логотипом (під висоту 2 рядів меню)
+   ========================================================= */
+
+.sh-logo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 58vw;
+  padding: 10px 12px;
+  background: linear-gradient(180deg, #ffe055 0%, var(--logo-color) 100%);
+  text-decoration: none;
+}
+
+.sh-logo-img {
+  width: 64px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.sh-logo-motto {
+  min-width: 0;
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.28;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-logo);
+  text-align: center;
+}
+
+/* Від 400px: логотип і текст стають поруч, залишаючи простір для кнопки «Меню» */
+@media screen and (min-width: 400px) {
+  .sh-logo-card {
+    flex-direction: row;
+    max-width: none;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+
+  .sh-logo-img {
+    width: 66px;
+  }
+
+  .sh-logo-motto {
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: left;
+  }
+}
+
+/* Від 480px: просторіші відступи та більший шрифт */
+@media screen and (min-width: 480px) {
+  .sh-logo-card {
+    gap: 12px;
+    padding: 12px 18px;
+  }
+
+  .sh-logo-img {
+    width: 76px;
+  }
+
+  .sh-logo-motto {
+    font-size: 13.5px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .sh-logo-card {
+    width: 295px;
+    flex-shrink: 0;
+    padding: 14px 16px;
+  }
+  .sh-logo-img {
+    width: 82px;
+  }
+  .sh-logo-motto {
+    font-size: 14px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-logo-card {
+    flex-direction: column;
+    width: 250px;
+    gap: 8px;
+    padding: 16px 14px;
+  }
+  .sh-logo-img {
+    width: 112px;
+  }
+  .sh-logo-motto {
+    text-align: center;
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   ВЕРХНЯ ТЕМНО-СИНЯ СМУЖКА (ПОШТА + СОЦМЕРЕЖІ У СТИЛІ ФУТЕРА)
+   ========================================================= */
+
+.sh-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, #1e213a 0%, #2a2d4e 55%, #1e293b 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media screen and (min-width: 768px) {
+  .sh-topbar {
+    min-height: 52px;
+    padding: 8px 20px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-topbar {
+    justify-content: flex-end;
+    gap: 28px;
+    min-height: 54px;
+    padding: 8px 28px;
+  }
+}
+
+/* Електронна пошта у вигляді витонченої напівпрозорої капсули */
+.sh-mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(248, 250, 252, 0.94);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media screen and (min-width: 400px) {
+  .sh-mail-link {
+    font-size: 13.5px;
+    padding: 6px 13px;
+    gap: 9px;
+  }
+}
+
+.sh-mail-icon {
+  flex-shrink: 0;
+  color: #60a5fa;
+  fill: none;
+  transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.sh-mail-link:hover,
+.sh-mail-link:focus {
+  color: var(--logo-color, #fdd333);
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(253, 211, 51, 0.42);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(15, 23, 42, 0.28);
+}
+
+.sh-mail-link:hover .sh-mail-icon,
+.sh-mail-link:focus .sh-mail-icon {
+  color: var(--logo-color, #fdd333);
+}
+
+/* Кнопки соцмереж у єдиному стилі з футером */
+.sh-social-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+@media screen and (min-width: 480px) {
+  .sh-social-list {
+    gap: 10px;
+  }
+}
+
+.sh-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+@media screen and (min-width: 768px) {
+  .sh-social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+}
+
+.sh-social-link:hover,
+.sh-social-link:focus {
+  background-color: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(37, 99, 235, 0.4);
+}
+
+.sh-social-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+@media screen and (min-width: 768px) {
+  .sh-social-icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* Контейнер навігації справа */
+.sh-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  width: 100%;
+  background-color: #ffffff;
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-navbar {
+    justify-content: flex-start;
+  }
+}
+
+/* ================================================ */
+/* === ДЕСКТОПНЕ МЕНЮ (екрани від 1200px) ========= */
+/* ================================================ */
+
+.sh-desktop-nav {
+  display: none;
+  width: 100%;
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-desktop-nav {
+    display: block;
+  }
+}
+
+.main-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 14px 24px;
+}
+
+.main-menu > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.main-menu > li > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px 8px;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.main-menu > li > a:hover,
+.main-menu > li > a:focus,
+.main-menu > li.active > a {
+  color: #2563eb;
+}
+
+.main-menu > li > a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background-color: #2563eb;
+  transition: width 0.25s ease;
+}
+
+.main-menu > li > a:hover::before,
+.main-menu > li.active > a::before {
+  width: 100%;
+}
+
+.main-menu > li.menu-children > a::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 2px solid #2563eb;
+  border-bottom: 2px solid #2563eb;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.main-menu > li.menu-children:hover > a::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.main-menu ul {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 200;
+  min-width: 235px;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background-color: #ffffff;
+  border-top: 3px solid #2563eb;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.main-menu > li.menu-children > ul::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.main-menu > li:nth-last-child(-n+2) > ul {
+  left: auto;
+  right: 0;
+}
+
+.main-menu li.menu-children:hover > ul,
+.main-menu li.menu-children:focus-within > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.main-menu ul li {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.main-menu ul li + li {
+  margin-top: 2px;
+}
+
+.main-menu ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.main-menu ul li a:hover,
+.main-menu ul li a:focus,
+.main-menu ul li.active > a {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.main-menu ul li.menu-children > a::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+
+.main-menu ul ul {
+  top: -8px;
+  left: calc(100% + 6px);
+  border-radius: 12px;
+}
+
+.main-menu ul ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -10px;
+  width: 10px;
+}
+
+/* ================================================ */
+/* === МОБІЛЬНА ПАНЕЛЬ ТА БУРГЕР (до 1199px) ====== */
+/* ================================================ */
+
+.sh-mobile-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 10px 14px;
+}
+
+@media screen and (min-width: 768px) {
+  .sh-mobile-bar {
+    padding: 12px 20px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-mobile-bar {
+    display: none;
+  }
+}
+
+/* Приховуємо підпис «НАВІГАЦІЯ САЙТОМ» */
+.sh-mobile-school-label {
+  display: none !important;
+}
+
+.sh-burger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--text-logo);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(60, 62, 121, 0.22);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sh-burger-btn:hover,
+.sh-burger-btn:focus {
+  background-color: #2563eb;
+}
+
+.sh-burger-btn:active {
+  transform: scale(0.97);
+}
+
+.sh-burger-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 18px;
+  height: 13px;
+}
+
+.sh-burger-lines span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--logo-color);
+}
+
+/* Затемнення фону позаду бокового меню */
+.sh-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sh-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Бокова виїзна панель мобільного меню */
+.sh-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: 86%;
+  max-width: 340px;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #ffffff;
+  box-shadow: -10px 0 32px rgba(15, 23, 42, 0.24);
+  transform: translateX(105%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, visibility 0.28s ease;
+}
+
+.sh-drawer.is-open {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sh-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  background: linear-gradient(135deg, var(--text-logo) 0%, #2563eb 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.sh-drawer-title {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--logo-color);
+}
+
+.sh-drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.sh-drawer-close:hover,
+.sh-drawer-close:focus {
+  background-color: rgba(255, 255, 255, 0.28);
+  transform: rotate(90deg);
+}
+
+.sh-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  overscroll-behavior: contain;
+}
+
+.sh-mobile-list,
+.sh-mobile-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sh-mobile-item + .sh-mobile-item {
+  margin-top: 4px;
+}
+
+.sh-mobile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-radius: 10px;
+  transition: background-color 0.18s ease;
+}
+
+.sh-mobile-link {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.sh-mobile-row:hover {
+  background-color: #f8fafc;
+}
+
+.sh-mobile-item.active > .sh-mobile-row {
+  background-color: #eff6ff;
+}
+
+.sh-mobile-item.active > .sh-mobile-row > .sh-mobile-link {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.sh-submenu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  color: #334155;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sh-submenu-toggle:hover,
+.sh-submenu-toggle:focus {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.sh-submenu-toggle svg {
+  transition: transform 0.25s ease;
+}
+
+.sh-mobile-item.is-open > .sh-mobile-row > .sh-submenu-toggle {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.sh-mobile-item.is-open > .sh-mobile-row > .sh-submenu-toggle svg {
+  transform: rotate(180deg);
+}
+
+.sh-submenu-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.sh-mobile-item.is-open > .sh-submenu-collapse {
+  grid-template-rows: 1fr;
+}
+
+.sh-submenu-inner {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.sh-mobile-sublist {
+  margin: 4px 0 6px 12px;
+  padding-left: 10px;
+  border-left: 2px solid #cbd5e1;
+}
+
+.sh-mobile-sublist .sh-mobile-link {
+  padding: 8px 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.sh-drawer-footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sh-drawer-mail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background-color: #eff6ff;
+  border: 1px solid #dbeafe;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a8a;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sh-drawer-mail-icon {
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.sh-drawer-mail:hover,
+.sh-drawer-mail:focus {
+  background-color: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}

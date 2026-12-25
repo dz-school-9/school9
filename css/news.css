@@ -1,0 +1,254 @@
+/* =========================================================
+   NEWS.CSS — Стрічка новин, архіви за місяцями, хештеги,
+   вбудовані фото/відео з Google Drive та YouTube
+   ========================================================= */
+
+/* ======== Поради педагогів батькам ======== */
+.parent-title {
+  padding-bottom: 50px;
+  color: var(--color-btn-form);
+}
+
+.parent-subtitle {
+  padding-top: 20px;
+  padding-bottom: 20px;
+  color: var(--parent-subtitle);
+}
+
+.parent-img {
+  align-content: left;
+  padding-right: 20px;
+  padding-bottom: 20px;
+  width: 100%;
+  height: 100%;
+}
+
+.parent-img-text {
+  display: block;
+}
+
+.parent-paragraph,
+.month-paragraph-list {
+  /* font-weight: 500; */
+  font-size: 18px;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+}
+.paragraph-documents {
+  margin-top: 16px;
+}
+@media screen and (min-width: 480px) {
+  .parent-paragraph,
+  .month-paragraph-list {
+    font-size: 20px;
+  }
+  .paragraph-documents {
+    margin-top: 24px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .parent-paragraph,
+  .month-paragraph-list {
+    font-size: 24px;
+  }
+  .parent-img-text {
+    display: flex;
+  }
+  .parent-img {
+    width: 320px;
+    height: 100%;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .parent-paragraph,
+  .month-paragraph-list {
+    font-size: 24px;
+  }
+  .parent-img {
+    width: 240px;
+    height: 100%;
+  }
+  .paragraph-documents {
+    margin-top: 32px;
+  }
+}
+.month-paragraph-list {
+  padding-bottom: 16px;
+}
+.month-paragraph-list:last-child {
+  padding-bottom: 0;
+}
+
+
+/* ======== На головній сторінці, медсестра та вакцини ======== */
+.yellow {
+  background-color: yellow;
+}
+
+.video-first-ring {
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  margin-top: 24px;
+}
+@media screen and (min-width: 480px) {
+  .video-first-ring {
+    width: 480px;
+    height: 270px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .video-first-ring {
+    width: 768px;
+    height: 432px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .video-first-ring {
+    width: 1200px;
+    height: 675px;
+  }
+}
+
+
+.vaccine {
+  display: block;
+  text-align: left;
+  margin-top: 24px;
+}
+.vaccine-image {
+  width: 100%;
+  height: 100%;
+  margin-right: 16px;
+  border-radius: 16px;
+}
+@media screen and (min-width: 1200px) {
+  .vaccine {
+    display: flex;
+    align-items: center;
+  }
+  .vaccine-image {
+    width: 44%;
+  }
+}
+
+.medicine-vpo-section {
+  display: block;
+}
+.medicine-vpo-paragraph {
+  padding-top: 24px;
+  padding-bottom: 16px;
+}
+.medicine-vpo-img {
+  width: 100%;
+  height: auto;
+  padding: 10px 10px 10px 10px;
+  border-radius: 24px;
+}
+@media screen and (min-width: 768px) {
+  .medicine-vpo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .medicine-vpo-img {
+    width: 360px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .medicine-vpo-img {
+    width: 540px;
+  }
+}
+
+
+/* ЖОВТЕНЬ 2024 */
+.month-h-title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.17;
+  text-align: center;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-logo);
+  margin-bottom: 24px;
+}
+
+.month-video {
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  margin-top: 24px;
+}
+@media screen and (min-width: 480px) {
+  .month-video {
+    width: 480px;
+    height: 270px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .month-video {
+    width: 768px;
+    height: 432px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .month-video {
+    width: 1200px;
+    height: 675px;
+  }
+}
+
+.heshteg {
+  color: var(--color-download);
+  font-weight: 700;
+}
+
+.month-images p {
+  padding: 24px 0;
+}
+.month-images iframe {
+  width: 100%;
+  margin: 0 0 24px 0;
+  border-radius: 16px;
+}
+@media screen and (min-width: 768px) {
+  .month-image-display {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+}
+
+.month-image-one {
+  width: 100%;
+}
+@media screen and (min-width: 480px) {
+  .month-image-one {
+    width: 480px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .month-image-one {
+    width: 768px;
+    height: 480px;
+  }
+}
+
+.month-link {
+  color: var(--color-btn-form);
+}
+.month-link:hover {
+  color: var(--color-download);
+}
+
+.paragraph-one-image {
+  display: block;
+}
+@media screen and (min-width: 768px) {
+  .paragraph-one-image {
+    display: flex;
+  }
+}

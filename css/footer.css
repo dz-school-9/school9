@@ -1,0 +1,303 @@
+/* =========================================================
+   FOOTER.CSS — Сучасний підвал сайту: контакти, соцмережі,
+   стильний віджет годинника й дати
+   ========================================================= */
+
+#app-footer,
+#app-footer *,
+#app-footer *::before,
+#app-footer *::after {
+  box-sizing: border-box;
+}
+
+.footer-color,
+#app-footer.footer-color {
+  position: relative;
+  background: linear-gradient(135deg, #1e213a 0%, #2a2d4e 55%, #1e293b 100%);
+  color: #f8fafc;
+  border-top: 3px solid var(--logo-color, #fdd333);
+}
+
+.sh-footer-container {
+  padding-top: 44px;
+  padding-bottom: 24px;
+}
+
+/* Основна 3-колонкова сітка з ідеальним вирівнюванням */
+.sh-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+@media screen and (min-width: 768px) {
+  .sh-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+  }
+  .sh-footer-clock-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-footer-container {
+    padding-top: 52px;
+    padding-bottom: 26px;
+  }
+  .sh-footer-grid {
+    grid-template-columns: 1.1fr 1fr 1.1fr;
+    gap: 36px;
+  }
+  .sh-footer-clock-col {
+    grid-column: auto;
+  }
+}
+
+.sh-footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-footer-contacts {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .sh-footer-clock-col {
+    align-items: flex-end;
+  }
+}
+
+/* Заголовки колонок у футері */
+.sh-footer-heading {
+  margin: 0 0 16px 0;
+  font-family: var(--primary-font, "Roboto", sans-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--logo-color, #fdd333);
+}
+
+/* Контакти та адреса */
+.sh-footer-address {
+  font-style: normal;
+}
+
+.sh-footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+@media screen and (min-width: 1200px) {
+  .sh-footer-contact-list {
+    align-items: flex-start;
+  }
+}
+
+.sh-footer-contact-link {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(248, 250, 252, 0.9);
+  font-size: 14.5px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.sh-footer-contact-link:hover,
+.sh-footer-contact-link:focus {
+  color: var(--logo-color, #fdd333);
+}
+
+.sh-footer-mail {
+  align-items: center;
+  color: rgba(226, 232, 240, 0.78);
+  font-weight: 500;
+}
+
+.sh-footer-contact-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #60a5fa;
+  transition: color 0.2s ease;
+}
+
+.sh-footer-mail .sh-footer-contact-icon {
+  margin-top: 0;
+}
+
+.sh-footer-contact-link:hover .sh-footer-contact-icon,
+.sh-footer-contact-link:focus .sh-footer-contact-icon {
+  color: var(--logo-color, #fdd333);
+}
+
+/* Кнопки соціальних мереж */
+.sh-footer-social-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sh-footer-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sh-footer-social-btn:hover,
+.sh-footer-social-btn:focus {
+  background-color: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.38);
+}
+
+.sh-footer-social-svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* =========================================================
+   ВІДЖЕТ ГОДИННИКА ТА ДАТИ
+   ========================================================= */
+
+.sh-clock-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 16px;
+  min-width: 250px;
+  max-width: 100%;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(8, 12, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+/* Рядок дати */
+.sh-clock-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #cbd5e1;
+}
+
+.sh-clock-cal-icon {
+  color: var(--logo-color, #fdd333);
+  flex-shrink: 0;
+}
+
+.sh-clock-dow {
+  color: var(--logo-color, #fdd333);
+  font-weight: 700;
+}
+
+.sh-clock-dot {
+  opacity: 0.55;
+}
+
+.sh-clock-date-text {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* Рядок цифрового часу */
+.sh-clock-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--primary-font, "Roboto", sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-clock-unit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+}
+
+.sh-clock-sec {
+  color: var(--logo-color, #fdd333);
+  background: rgba(253, 211, 51, 0.11);
+  border-color: rgba(253, 211, 51, 0.28);
+}
+
+.sh-clock-sep {
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+
+@media screen and (max-width: 359px) {
+  .sh-clock-card {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 14px;
+  }
+  .sh-clock-unit {
+    min-width: 42px;
+    font-size: 20px;
+  }
+}
+
+/* Нижня лінія копірайту */
+.sh-footer-bottom {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.sh-footer-copy {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(203, 213, 225, 0.68);
+}

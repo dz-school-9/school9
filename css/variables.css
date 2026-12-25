@@ -1,0 +1,31 @@
+/* =========================================================
+   VARIABLES.CSS — Кольорова палітра, шрифти та змінні сайту
+   ========================================================= */
+
+:root {
+  --primary-color-font: #212121;
+  --second-color-font: #2196F3;
+  --color-logo: #000;
+  --paragraph-color-font: #757575;
+  --hero-color-font: #FFF;
+  --footer-color-font: rgba(255, 255, 255, 0.6);
+  --hero-footer-color: #2F303A;
+  --comand-color: #F5F4FA;
+  --border-portfolio: #EEE;
+  --border-client: #AFB1B8;
+  --color-social-footer: rgba(255, 255, 255, 0.1);
+  --color-btn-form: #188CE8;
+  --primary-font: "Roboto", sans-serif;
+  --second-font: "Raleway", sans-serif;
+
+  /* Тут нові змінні */
+  --parent-subtitle: #21618C;
+  --text-logo: #3c3e79;
+  --logo-color: #fdd333;
+
+  --color-page-information: #F0E68C;
+  --color-page-information2nd: #e3d87a;
+
+  --color-download: #00E;
+  --color-clock: #ff0;
+}

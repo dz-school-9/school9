@@ -1,0 +1,248 @@
+/* =========================================================
+   PAGES.CSS — Внутрішні сторінки: прозорість та відкритість,
+   сторінка психолога, дистанційне навчання та розклад занять
+   ========================================================= */
+
+/* ======== Відеопам'ятки з психологічної безпеки ======== */
+.psychology-video {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.psychology-video-element iframe {
+  width: 100%;
+  height: auto;
+  margin: 16px;
+  border-radius: 24px;
+}
+@media screen and (min-width: 480px) {
+  .psychology-video-element iframe {
+    width: 464px;
+    height: 261px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .psychology-video-element iframe {
+    width: 560px;
+    height: 315px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .psychology-video-element iframe {
+    width: 464px;
+    height: 261px;
+  }
+}
+@media screen and (min-width: 1368px) {
+  .psychology-video-element iframe {
+    width: 560px;
+    height: 315px;
+  }
+}
+
+
+/* ======== Прозорість та інформаційна відкритість ======== */
+.color-page-information {
+  background-color: var(--color-page-information);
+}
+.color-page-information:nth-child(2n+1) {
+  background-color: var(--color-page-information2nd);
+}
+.color-information-link {
+  color: var(--color-download);
+}
+.color-information-link:hover, .color-information-link:focus {
+  color: var(--color-btn-form);
+  /* background-color: var(--second-color-font); */
+  cursor: pointer;
+}
+
+.section-information {
+  padding-top: 60px;
+}
+.section-information:first-child {
+  padding-top: 0;
+}
+
+.information-title {
+  text-align: center;
+  padding-bottom: 24px;
+}
+.information-subtitle-first {
+  text-align: left;
+  padding-bottom: 24px;
+}
+.information-subtitle {
+  text-align: left;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+.list-item-information, .link-main-page {
+  padding-top: 12px;
+  font-size: 24px;
+  line-height: 1.5;
+  padding-bottom: 16px;
+}
+.list-item-information:first-child, .link-main-page:first-child {
+  padding-top: 0;
+}
+.list-item-information:last-child, .link-main-page:last-child {
+  /* padding-bottom: 0; */
+  padding-bottom: 32px;
+}
+
+.link-big-title {
+  text-align: center;
+}
+.statut {
+  color: var(--parent-subtitle);
+}
+
+.list-license {
+  padding-bottom: 48px;
+}
+
+
+/* ======== Сторінка дистанційного навчання, розклад занять ======== */
+.timetable-title {
+  padding-bottom: 32px;
+  color: var(--color-btn-form);
+}
+.timetable-dates {
+  font-size: 32px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: 24px;
+  color: var(--parent-subtitle);
+}
+.lessons-timetable {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+@media screen and (min-width: 768px) {
+  .lessons-timetable {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
+.day-padding {
+  display: block;
+  padding-left: 16px;
+}
+@media screen and (min-width: 1200px) {
+  .day-padding {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+  }
+  .lessons-timetable {
+    display: block;
+    text-align: center;
+  }
+}
+.day-distance {
+  font-size: 24px;
+  line-height: 1.5;
+  font-weight: 600;
+  padding-bottom: 24px;
+  text-align: left;
+}
+.day-distance:last-child {
+  padding-bottom: 24px;
+}
+@media screen and (min-width: 768px) {
+  .day-distance:last-child {
+    padding-bottom: 0;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .day-distance:last-child {
+    padding-bottom: 24px;
+  }
+  .day-distance {
+    text-align: center;
+  }
+  .day-holyday {
+    width: 200px;
+  }
+}
+.day-distance-text {
+  color: var(--color-download);
+}
+.day-distance-text:hover, .day-distance-text:focus {
+  color: var(--color-btn-form);
+  /* background-color: var(--second-color-font); */
+  cursor: pointer;
+}
+
+
+.lessons-image {
+  width: 242px;
+  height: 150px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+
+.timetable-1-11 {
+  text-align: center;
+}
+.timetable-5-11-title, .timetable-1-4-title {
+  line-height: 1.65;
+}
+.timetable-1-4-title {
+  padding-top: 44px;
+}
+.timetable-5-11-img {
+  width: 100%;
+  height: auto;
+  padding: 4px 4px 4px 4px;
+}
+.timetable-1-4-img {
+  width:50%;
+  height: auto;
+  padding: 4px 4px 4px 4px;
+}
+@media screen and (min-width: 768px) {
+  .timetable-1-4-img {
+    width: auto;
+    height: 480px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .timetable-5-11-img {
+    width: auto;
+    height: 700px;
+  }
+  .timetable-1-4-img {
+    height: 700px;
+  }
+}
+
+.holydays-title {
+  padding-bottom: 32px;
+  color: var(--logo-color);
+}
+.holydays-dates {
+  font-size: 32px;
+  line-height: 1.5;
+  font-weight: 600;
+  text-align: center;
+  padding-bottom: 24px;
+  color: var(--parent-subtitle);
+}
+
+/* ============================================================== */
+
+
+
+/* ======== Сторінка дистанційного навчання, розклад занять ======== */
+.image-on-page {
+  width: 100%;
+}
+/* ============================================================== */

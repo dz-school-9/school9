@@ -1,0 +1,66 @@
+/* =========================================================
+   HERO.CSS — Головний банер (Hero) з назвою закладу освіти
+   ========================================================= */
+
+.hero-background {
+  background-image: linear-gradient(rgba(47, 48, 58, 0.4), rgba(47, 48, 58, 0.4)), url("../images/hero-background.webp");
+  background-color: var(--hero-footer-color);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.hero-title {
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+.hero-text {
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1.62;
+  text-align: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--hero-color-font);
+}
+@media screen and (min-width: 480px) {
+  .hero-background {
+    width: 100%;
+    height: auto;
+    background-size: 100% auto;
+  }
+  .hero-text {
+    font-size: 14px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .hero-title {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+  .hero-text {
+    font-size: 26px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .hero-background {
+    max-width: 1600px;
+    min-height: auto;
+    background-size: 1600px 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-title {
+    padding-top: 144px;
+    padding-bottom: 144px;
+  }
+  .hero-text {
+    font-size: 44px;
+    line-height: 1.36;
+  }
+}

@@ -1,0 +1,270 @@
+/* =========================================================
+   BASE.CSS — Базові скидання, сітка контейнерів, секції,
+   загальні заголовки, кнопки та іконки
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 170px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+main,
+footer {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.body {
+  color: var(--primary-color-font);
+  font-family: var(--primary-font);
+}
+
+img,
+iframe,
+video {
+  max-width: 100%;
+}
+
+/* Перенос довгих злитих хештегів та URL-посилань на мобільних */
+.parent-paragraph,
+.month-paragraph-list,
+.heshteg,
+.color-information-link,
+.text-addres {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media screen and (min-width: 480px) {
+  .container {
+    max-width: 480px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+.section {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+@media screen and (min-width: 1200px) {
+  .section {
+    padding-top: 94px;
+    padding-bottom: 94px;
+  }
+}
+
+.section-first {
+  padding-top: 60px;
+  padding-bottom: 40px;
+}
+.section-middle {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.section-last {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+@media screen and (min-width: 1200px) {
+  .section-first {
+    padding-top: 94px;
+    padding-bottom: 60px;
+  }
+  .section-middle {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .section-last {
+    padding-top: 94px;
+    padding-bottom: 94px;
+  }
+}
+
+.section-month {
+  padding: 24px 15px;
+}
+@media screen and (min-width: 768px) {
+  .section-month {
+    padding: 44px;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+}
+
+.list {
+  list-style: none;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.hero-btn {
+  background-color: var(--second-color-font);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.88;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.06em;
+}
+
+.btn-box {
+  box-sizing: border-box;
+  min-width: 200px;
+  min-height: 50px;
+  border-radius: 4px;
+}
+
+.section-buzy__main-title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.17;
+  text-align: center;
+  letter-spacing: 0.03em;
+  margin-bottom: 50px;
+}
+
+.main-level-title {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.22;
+  text-align: center;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-logo);
+  overflow-wrap: anywhere;
+}
+
+.main-level-title-h1 {
+  padding-bottom: 24px;
+}
+
+@media screen and (min-width: 480px) {
+  .main-level-title {
+    font-size: 24px;
+  }
+  .main-level-title-h1 {
+    padding-bottom: 36px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .main-level-title {
+    font-size: 36px;
+  }
+  .main-level-title-h1 {
+    padding-bottom: 44px;
+  }
+}
+
+/* Адаптивна підстраховка футера та годинника на вузьких екранах */
+@media screen and (max-width: 767px) {
+  .container-footer {
+    flex-direction: column;
+    align-items: center;
+  }
+  #timedate {
+    font-size: 22px !important;
+  }
+}
+
+.arrow-down {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  margin-right: 8px;
+  color: var(--second-color-font);
+  fill: currentColor;
+  transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.arrow-down:hover,
+.arrow-down:focus {
+  color: var(--color-download);
+  cursor: pointer;
+}
+
+.gradient-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #4CAF50, #2196F3);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.gradient-button:hover {
+  background: linear-gradient(135deg, #45a049, #1976D2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+summary {
+  font-size: 24px;
+  font-weight: 700;
+}

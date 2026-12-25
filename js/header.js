@@ -14,7 +14,7 @@ const headerHTML = `
         <div class="sh-header-right">
             <!-- Верхня смужка з поштою та соцмережами (у стилі футера) -->
             <div class="sh-topbar">
-                <a href="mailto:dz-school-9@ukr.net" class="sh-mail-link">
+                <a href="mailto:dz-school-9@ukr.net" class="sh-mail-link" aria-label="Написати на dz-school-9@ukr.net" title="dz-school-9@ukr.net">
                     <svg class="sh-mail-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -24,21 +24,21 @@ const headerHTML = `
 
                 <ul class="sh-social-list">
                     <li>
-                        <a href="https://www.instagram.com/zzso_9official/?igsh=MWdwN3Y2dTh5OW1wMA%3D%3D" target="_blank" rel="noopener noreferrer" class="sh-social-link" aria-label="Instagram">
+                        <a href="https://www.instagram.com/zzso_9official/?igsh=MWdwN3Y2dTh5OW1wMA%3D%3D" target="_blank" rel="noopener noreferrer" class="sh-social-link" aria-label="Instagram" title="Instagram">
                             <svg class="sh-social-icon">
                                 <use href="./images/icons.svg#icon-social-instagram"></use>
                             </svg>
                         </a>
                     </li>
                     <li>
-                        <a href="https://www.facebook.com/people/%D0%97%D0%B0%D0%BA%D0%BB%D0%B0%D0%B4-%D0%9E%D1%81%D0%B2%D1%96%D1%82%D0%B8/pfbid02yitYxZrChjCuytakzG78BrofXpn263k9XJHfXAuM9khVfcA9uLYND2zMD7jXkCLml/" target="_blank" rel="noopener noreferrer" class="sh-social-link" aria-label="Facebook">
+                        <a href="https://www.facebook.com/people/%D0%97%D0%B0%D0%BA%D0%BB%D0%B0%D0%B4-%D0%9E%D1%81%D0%B2%D1%96%D1%82%D0%B8/pfbid02yitYxZrChjCuytakzG78BrofXpn263k9XJHfXAuM9khVfcA9uLYND2zMD7jXkCLml/" target="_blank" rel="noopener noreferrer" class="sh-social-link" aria-label="Facebook" title="Facebook">
                             <svg class="sh-social-icon">
                                 <use href="./images/icons.svg#icon-social-facebook"></use>
                             </svg>
                         </a>
                     </li>
                     <li>
-                        <a href="https://www.youtube.com/@ЗЗСОІ-ІІІст.9" target="_blank" rel="noopener noreferrer" class="sh-social-link" aria-label="YouTube">
+                        <a href="https://www.youtube.com/@ЗЗСОІ-ІІІст.9" target="_blank" rel="noopener noreferrer" class="sh-social-link" aria-label="YouTube" title="YouTube">
                             <svg class="sh-social-icon">
                                 <use href="./images/icons.svg#icon-youtube"></use>
                             </svg>
@@ -170,7 +170,7 @@ const headerHTML = `
 
                 <!-- Кнопка відкриття мобільного меню -->
                 <div class="sh-mobile-bar">
-                    <button type="button" class="sh-burger-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-drawer">
+                    <button type="button" class="sh-burger-btn" id="mobile-menu-open" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Меню" title="Меню">
                         <span class="sh-burger-lines" aria-hidden="true">
                             <span></span>
                             <span></span>
@@ -361,7 +361,7 @@ function initMobileDrawer() {
     });
 
     window.addEventListener('resize', () => {
-        if (window.innerWidth >= 1200 && drawer.classList.contains('is-open')) {
+        if (window.innerWidth >= 1200 && window.innerHeight > 440 && drawer.classList.contains('is-open')) {
             closeMenu();
         }
     });

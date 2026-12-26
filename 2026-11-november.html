@@ -7,102 +7,137 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ЗЗСО І-ІІІ ст. № 9, м. Торецьк</title>    
+    <title>Новини: Листопад 2026 — ЗЗСО І-ІІІ ст. № 9, м. Торецьк</title>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="icon" href="./images/favicon.png">
 </head>
 
 <body class="body" onLoad="initClock()">
-    <header id="app-header" class="header-bg-color"><div class="visually-hidden"><h1>Заклад загальної середньої освіти І-ІІІ ступенів № 9</h1></div></header>
-    
-    <main> 
-        <section class="month-bg-color section-month">            
+    <header id="app-header" class="header-bg-color">
+        <div class="visually-hidden">
+            <h1>Заклад загальної середньої освіти І-ІІІ ступенів № 9</h1>
+        </div>
+    </header>
+
+    <main class="news-page-main">
+        <!-- ЗАГОЛОВОК СТОРІНКИ МІСЯЦЯ -->
+        <section class="news-month-hero">
             <div class="container">
-                <h2 class="main-level-title">Листопад - 2026</h2>
+                <span class="news-month-badge">Новини закладу</span>
+                <h2 class="news-month-title">Листопад — 2026</h2>
             </div>
         </section>
 
-         <section class="month-bg-color section">  
-            <div class="container month-images">
-                                <p class="parent-paragraph">
-                    <span class="heshteg">#ЗЗСО_9 #оздоровлення #оголошення</span><br>
-  
-СОЦСР «Смарагдове місто», що релоковано до с. Оринин Кам’янець-Подільського району Хмельницької області запрошує усіх бажаючих на ❄️ХVІІ тематичну зміну «Час добрих справ» (з 26.11 по 26.12.2026 року) ☃️Інформацію про роботу СОЦСР «Смарагдове місто» можна дізнатися на офіційній Facebook сторінці
-                               До табору запрошуються усі діти від 7 до 17 років, зареєстровані в Торецькій МТГ
-                                </p>
-                <ul class="list month-image-display">
-                   <li class="list-item-information">
-                            <a href="https://www.facebook.com/groups/733673873820528?locale=uk_UA" target="_blank" class="color-information-link"><svg class="arrow-down" width="24" height="24"><use href="./images/icons.svg#arrow-down"></use></svg> Офіційна Facebook сторінка</a>
-                        <li><iframe loading="lazy" src="https://drive.google.com/file/d/1tVRS1T-GFbyydjZHni5qzHcTlDFW7RdD/preview" width="320" height="240" allow="autoplay"></iframe></li>
-                   </li>
+        <div class="container news-feed">
+
+            <!-- =========================================================
+                 ШАБЛОН 1: НАЗВА + ТЕКСТ + ОДНА КАРТИНКА (.news-card--single)
+                 ========================================================= -->
+            <article class="news-card news-card--single">
+                <div class="news-card__grid">
+                    <div class="news-card__body">
+                        <div class="news-tags">
+                            <span class="news-tag">#ЗЗСО_9</span>
+                            <span class="news-tag">#оздоровлення</span>
+                            <span class="news-tag">#оголошення</span>
+                        </div>
+
+                        <h2 class="news-card__title">СОЦСР «Смарагдове місто» запрошує на ХVІІ тематичну зміну «Час добрих справ»</h2>
+
+                        <div class="news-card__text">
+                            <p>СОЦСР «Смарагдове місто», що релоковано до с. Оринин Кам’янець-Подільського району Хмельницької області запрошує усіх бажаючих на ❄️ХVІІ тематичну зміну «Час добрих справ» (з 26.11 по 26.12.2026 року).</p>
+                            <p>☃️Інформацію про роботу СОЦСР «Смарагдове місто» можна дізнатися на офіційній Facebook сторінці.</p>
+                            <p>До табору запрошуються усі діти від 7 до 17 років, зареєстровані в Торецькій МТГ.</p>
+                        </div>
+
+                        <div class="news-card__actions">
+                            <a href="https://www.facebook.com/groups/733673873820528?locale=uk_UA" target="_blank" rel="noopener noreferrer" class="news-btn-link">
+                                <span>Офіційна Facebook сторінка</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="news-media-frame">
+                        <iframe loading="lazy" src="https://drive.google.com/file/d/1tVRS1T-GFbyydjZHni5qzHcTlDFW7RdD/preview" title="Афіша зміни Час добрих справ" allow="autoplay"></iframe>
+                    </div>
+                </div>
+            </article>
+
+            <!-- =========================================================
+                 ШАБЛОН 2: НАЗВА + ТЕКСТ + ДЕКІЛЬКА КАРТИНОК (.news-card--gallery)
+                 ========================================================= -->
+            <article class="news-card news-card--gallery">
+                <div class="news-tags">
+                    <span class="news-tag">#Освіта_Торецька</span>
+                    <span class="news-tag">#ЗЗСО_9</span>
+                    <span class="news-tag">#УрокДоброти2026</span>
+                    <span class="news-tag">#МіжнароднийУрокДоброти</span>
+                </div>
+
+                <h2 class="news-card__title">🐾💛 VII Міжнародний урок доброти – 2026: як гуманність об’єднує школярів України та світу! 🌍</h2>
+
+                <div class="news-card__text">
+                    <p>У жовтні здобувачі освіти нашого закладу долучилися до VII Міжнародного уроку доброти, присвяченого гуманному та відповідальному ставленню до тварин. 🐶🐱</p>
+                    <p>У межах ініціативи вчителі провели тематичні виховні заходи, під час яких діти говорили про милосердя, турботу, відповідальність і справжню дружбу з нашими чотирилапими друзями.</p>
+                    <ul class="news-card__list">
+                        <li>💛 <strong>Серед проведених заходів:</strong></li>
+                        <li>🐾 «Міжнародний урок доброти»;</li>
+                        <li>🐾 «6 правил друга тварин»;</li>
+                        <li>🐾 «Добро починається з кожного з нас»;</li>
+                        <li>🐾 «Доброта єднає!».</li>
+                    </ul>
+                    <p>Під час зустрічей школярі дізнавалися, як правильно піклуватися про домашніх улюбленців, чому тварини потребують нашого захисту та як кожен із нас може допомогти тим, хто не може попросити про допомогу словами.</p>
+                    <p>🏆 Приємним результатом нашої участі стало отримання Сертифіката учасника VII Міжнародного уроку доброти 2026 для закладу освіти!</p>
+                    <p>Адже доброта не має кордонів, віку чи національності. Вона починається з маленьких вчинків: нагодувати безпритульну тварину, прихистити, допомогти, не залишитися байдужим.</p>
+                    <p>💙💛 Виховуємо покоління, для якого милосердя, людяність і відповідальність — не просто слова, а щоденні вчинки!</p>
+                    <p>Творімо світ добрішим разом! 🐾❤️</p>
+                </div>
+
+                <ul class="news-gallery">
+                    <li class="news-gallery__item">
+                        <div class="news-media-frame">
+                            <iframe loading="lazy" src="https://drive.google.com/file/d/1MwhgrpFcPrQXagm_v47T2-XoBSckoKf1/preview" title="Фото з Міжнародного уроку доброти" allow="autoplay"></iframe>
+                        </div>
+                    </li>
+                    <li class="news-gallery__item">
+                        <div class="news-media-frame">
+                            <iframe loading="lazy" src="https://drive.google.com/file/d/1-d60eQ3dwrLoEoi9bU7sTj3lowByu0Bi/preview" title="Сертифікат учасника VII Міжнародного уроку доброти" allow="autoplay"></iframe>
+                        </div>
+                    </li>
                 </ul>
-            </div>
-        </section>
-        
-       <section class="month-bg-color section">  
-            <div class="container month-images">
-                 <h2 class="main-level-title">🐾💛 VII МІЖНАРОДНИЙ УРОК ДОБРОТИ – 2026: ЯК ГУМАННІСТЬ ОБ’ЄДНУЄ ШКОЛЯРІВ УКРАЇНИ ТА СВІТУ! 🌍</h2>
-                                <p class="parent-paragraph">
-                    <span class="heshteg">#Освіта_Торецька #ЗЗСО_9</span><br>
-   
+            </article>
 
-У жовтні здобувачі освіти нашого закладу долучилися до VII Міжнародного уроку доброти, присвяченого гуманному та відповідальному ставленню до тварин. 🐶🐱
+            <!-- =========================================================
+                 ШАБЛОН 3: НАЗВА + ТЕКСТ + ОДНЕ ВІДЕО (.news-card--video)
+                 ========================================================= -->
+            <article class="news-card news-card--video">
+                <div class="news-tags">
+                    <span class="news-tag">#Освіта_Торецька</span>
+                    <span class="news-tag">#ЗЗСО_9</span>
+                    <span class="news-tag">#ДеньТолерантності</span>
+                </div>
 
-У межах ініціативи вчителі провели тематичні виховні заходи, під час яких діти говорили про милосердя, турботу, відповідальність і справжню дружбу з нашими чотирилапими друзями.
+                <h2 class="news-card__title">💙 Міжнародний день толерантності 💛</h2>
 
-💛 Серед проведених заходів:
-🐾 «Міжнародний урок доброти»;
-🐾 «6 правил друга тварин»;
-🐾 «Добро починається з кожного з нас»;
-🐾 «Доброта єднає!».
+                <div class="news-card__text">
+                    <p>Сьогодні у нашому закладі освіти говоримо про важливість толерантності, поваги та взаєморозуміння.</p>
+                    <p>Толерантність — це вміння приймати людей такими, якими вони є, поважати думки, погляди й почуття інших, бути добрими, чуйними та небайдужими.</p>
+                    <p>Пам’ятаймо: світ стає кращим із наших маленьких вчинків, щирих слів і доброго ставлення одне до одного! ❤️</p>
+                    <p>Будьмо толерантними — творімо світ, у якому кожен важливий!</p>
+                </div>
 
-Під час зустрічей школярі дізнавалися, як правильно піклуватися про домашніх улюбленців, чому тварини потребують нашого захисту та як кожен із нас може допомогти тим, хто не може попросити про допомогу словами.
+                <div class="news-video-frame">
+                    <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/z_2oF9PHKuE?si=-R7ECaKiOtZIzeaG" title="Міжнародний день толерантності — YouTube відео" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </article>
 
-🏆 Приємним результатом нашої участі стало отримання Сертифіката учасника VII Міжнародного уроку доброти 2026 для закладу освіти!
-
-Адже доброта не має кордонів, віку чи національності. Вона починається з маленьких вчинків: нагодувати безпритульну тварину, прихистити, допомогти, не залишитися байдужим.
-
-💙💛 Виховуємо покоління, для якого милосердя, людяність і відповідальність — не просто слова, а щоденні вчинки!
-
-Творімо світ добрішим разом! 🐾❤️                      
-<span class="heshteg">#УрокДоброти2026 #МіжнароднийУрокДоброти</span><br>               
-                                </p>
-                <ul class="list month-image-display">
-                    <li><iframe loading="lazy" src="https://drive.google.com/file/d/1MwhgrpFcPrQXagm_v47T2-XoBSckoKf1/preview" width="320" height="240" allow="autoplay"></iframe></li>
-                  <li><iframe loading="lazy" src="https://drive.google.com/file/d/1-d60eQ3dwrLoEoi9bU7sTj3lowByu0Bi/preview" width="320" height="240" allow="autoplay"></iframe></li>
-                     
-                </ul>
-            </div>
-        </section>
-            
-        <section class="month-bg-color section">  
-            <div class="container month-images">
-                 <h2 class="main-level-title"></h2>
-                                <p class="parent-paragraph">
-                    <span class="heshteg">#Освіта_Торецька #ЗЗСО_9</span><br>
-💙 Міжнародний день толерантності 💛
-
-Сьогодні у нашому закладі освіти говоримо про важливість толерантності, поваги та взаєморозуміння.
-
-Толерантність — це вміння приймати людей такими, якими вони є, поважати думки, погляди й почуття інших, бути добрими, чуйними та небайдужими.
-
-Пам’ятаймо: світ стає кращим із наших маленьких вчинків, щирих слів і доброго ставлення одне до одного! ❤️
-
-Будьмо толерантними — творімо світ, у якому кожен важливий!
-                                    <span class="heshteg">#ДеньТолерантності</span><br>
-                                </p>
-                <ul class="list month-image-display">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/z_2oF9PHKuE?si=-R7ECaKiOtZIzeaG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </ul>
-            </div>
-        </section>
-
-        <section class="month-bg-color section">
-            <div class="container month-images">
-                
-            </div>
-        </section>
+        </div>
     </main>
 
     <footer id="app-footer" class="footer-color"></footer>
